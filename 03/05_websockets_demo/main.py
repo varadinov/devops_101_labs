@@ -18,6 +18,6 @@ async def websocket_endpoint(websocket: WebSocket):
             print("Sending current server time")
             now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             await websocket.send_text(f"Current server time: {now}")
-            await asyncio.sleep(10)  # Wait for 30 seconds
+            await asyncio.sleep(10)  # Wait for 10 seconds
     except WebSocketDisconnect:
         print("Client disconnected")

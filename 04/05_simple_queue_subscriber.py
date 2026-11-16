@@ -1,6 +1,3 @@
-
-
-
 # worker.py
 from persistqueue import SQLiteQueue as Queue
 import time

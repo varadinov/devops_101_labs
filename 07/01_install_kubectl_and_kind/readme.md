@@ -4,9 +4,9 @@
 
 # Install kubectl
 ```bash
-mkdir -p $HOME/bin
+mkdir -p $HOME/.local/bin
 curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" --output-dir $HOME/bin
-chmod +x $HOME/bin/kubectl
+chmod +x $HOME/.local/bin/kubectl
 ```
 
 # KIND Instalation
@@ -23,7 +23,7 @@ export PATH="$(go env GOPATH)/bin:$PATH"
 
 ## Install KIND executable
 ```bash
-go install sigs.k8s.io/kind@v0.25.0
+go install sigs.k8s.io/kind@v0.33.0
 ```
 
 ## Test kind

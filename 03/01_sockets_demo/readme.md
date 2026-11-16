@@ -22,7 +22,7 @@ http://localhost:8080
 # Binary Protocol
 * Run plain text server
 ```bash
-uv binary_server.py
+uv  binary_server.py
 ```
 
 * Send binary data

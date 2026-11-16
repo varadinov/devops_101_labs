@@ -1,61 +1,82 @@
 # Ensure WSL setup
-* Start PowerShell terminal and run:
+* Start a PowerShell terminal and run:
 ```powershell
 wsl --version
 ```
 
-* The expected output should be something like this:
+* The output lists the WSL version, the kernel version, and the Windows version. Those numbers differ from machine to machine. WSL should be 2.3 or newer.
+* If the command is not recognized, or the WSL version is older than 2.3, update and check again:
+```powershell
+wsl --update
+wsl --version
 ```
-WSL version: 2.3.26.0
-Kernel version: 5.15.167.4-1
-WSLg version: 1.0.65
-MSRDC version: 1.2.5620
-Direct3D version: 1.611.1-81528511
-DXCore version: 10.0.26100.1-240331-1435.ge-release
-Windows version: 10.0.22631.4317
-```
-**Note:** The version of WSL should be above 2.3. 
 
 # Enable WSL systemd
-WSL by default doesn't use systemd. However, we will need a docker daemon which is managed by systemd to continue with the next steps.
-* Start ubuntu terminal and execute:
+Docker Engine runs as a service managed by systemd. Ubuntu installed with `wsl --install` already starts systemd. Other distributions still need it turned on.
+* Start an Ubuntu terminal and check what is running as PID 1:
 ```bash
-echo -e "[boot]\nsystemd=true" | sudo tee /etc/wsl.conf > /dev/null
+ps -p 1 -o comm=
+```
+
+* If the output is `systemd`, continue with [Install docker](#install-docker).
+* Otherwise, enable systemd. This replaces `/etc/wsl.conf`:
+```bash
+sudo tee /etc/wsl.conf > /dev/null <<'EOF'
+[boot]
+systemd=true
+EOF
 ```
 
 # Shutdown WSL
-* Open again the PowerShell terminal and run:
+Run this only if you changed `/etc/wsl.conf`.
+* Open PowerShell and run:
 ```powershell
 wsl --shutdown
 ```
-This will shutdown all the instance of WSL. This way when you run a new ubuntu terminal, it will start WSL again and it will load systemd.
+This shuts down every WSL distribution. The next Ubuntu terminal starts WSL again and loads systemd.
 
 # Install docker
-https://www.cherryservers.com/blog/install-docker-ubuntu
-* Start ubuntu terminal and execute:
+Install Docker Engine inside Ubuntu from Docker's apt repository. The packages include the Docker CLI, containerd, Buildx, and the Compose plugin used later in this lab.
+https://docs.docker.com/engine/install/ubuntu/
+
+This lab uses that engine, managed by systemd. If Docker Desktop is already installed on Windows, remove any Docker Engine or Docker CLI previously installed in this distribution before continuing. The two installations conflict.
+
+* Start an Ubuntu terminal and execute:
 ```bash
 sudo apt update
-sudo apt install docker.io docker-compose-v2 -y
+sudo apt install ca-certificates curl -y
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 sudo systemctl enable docker
 sudo systemctl start docker
 ```
 
-* To add the currently logged-in user in the docker group, use the usermod command. This will allow your user to interact with the docker daemon without sudo.
+* Add the current user to the `docker` group so Docker commands work without sudo. Membership applies to a new login. `newgrp docker` opens a shell that picks it up now. Keep working in that shell:
 ```bash
 sudo usermod -aG docker $USER
-newgrp
+newgrp docker
 ```
 
-* Review if docker install properly and it running.
+* Check that Docker is installed and the service is running:
 ```bash
 docker --version
-sudo systemctl status docker
+sudo systemctl status docker --no-pager
 ```
 
-* The expected output should be similar to this:
-```bash
-Docker version 24.0.7, build 24.0.7-0ubuntu4.1
-```
+* `docker --version` prints a current Docker Engine version, such as `Docker version 29.x.x`. The exact version will differ. `systemctl` should show the service as `active (running)`.
 
 # Run hello-world Docker
 * Run hello-world container

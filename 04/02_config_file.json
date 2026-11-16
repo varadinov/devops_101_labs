@@ -1,3 +1,5 @@
 {
-    "username": "Bobby"
+    "username": "Bobby",
+    "password": "123456",
+    "db_connection_string": "mysql://root:123456@localhost:3306/test"
 }
