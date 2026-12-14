@@ -1,15 +1,21 @@
-FROM python:3.11 as build-base-python
+FROM python:3.11 AS build-base-python
+
+COPY --from=ghcr.io/astral-sh/uv:0.12.5 /uv /uvx /bin/
 
 WORKDIR /app
 
-COPY ./requirements.txt /app/requirements.txt
-RUN python3 -m venv /app/venv && \
-    ./venv/bin/pip3 install --upgrade pip && \
-    ./venv/bin/pip3 install -r /app/requirements.txt
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_PYTHON_PREFERENCE=only-system
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
 
 COPY ./ /app/
+RUN uv sync --frozen --no-dev
 
-FROM python:3.11 as run
+FROM python:3.11 AS run
 WORKDIR /app
 RUN apt-get update && \
     apt-get upgrade -y && \
@@ -20,6 +26,8 @@ RUN apt-get update && \
 COPY --from=build-base-python --chown=app:app /app /app
 RUN chown app:app /app
 
+ENV PATH="/app/.venv/bin:$PATH"
+
 USER app
 EXPOSE 8501
-CMD ["./venv/bin/streamlit", "run", "main.py"]
+CMD ["streamlit", "run", "main.py"]

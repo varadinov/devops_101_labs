@@ -11,7 +11,7 @@ First, create an SQS queue using the AWS CLI:
 ```bash
 export AWS_PROFILE=demo
 aws sqs create-queue \
-  --queue-name my-demo-queue-22122025 \
+  --queue-name my-demo-queue-20261207 \
   --region us-east-1 \
   --attributes VisibilityTimeout=30,MessageRetentionPeriod=345600
 ```
@@ -22,7 +22,7 @@ The command will return a JSON response with the QueueUrl. Note the queue name f
 
 ```bash
 aws sqs get-queue-url \
-  --queue-name my-demo-queue-22122025 \
+  --queue-name my-demo-queue-20261207 \
   --region us-east-1
 ```
 
@@ -32,7 +32,7 @@ Create the secrets file for the Streamlit app:
 
 ```bash
 mkdir -p .streamlit
-echo 'queue_name = "my-demo-queue-22122025"' > .streamlit/secrets.toml
+echo 'queue_name = "my-demo-queue-20261207"' > .streamlit/secrets.toml
 ```
 
 ### 3. Run the Application
@@ -54,7 +54,7 @@ In a separate terminal, start the worker to process messages:
 
 ```bash
 cd 02_sqs
-uv run python worker.py my-demo-queue-22122025
+uv run python worker.py my-demo-queue-20261207
 ```
 
 The worker will continuously poll the queue for messages and display them on the screen.
@@ -76,7 +76,7 @@ To delete the queue when done:
 
 ```bash
 # Get the QueueUrl and store it in a variable
-QUEUE_URL=$(aws sqs get-queue-url --queue-name my-demo-queue-22122025 --region us-east-1 --query "QueueUrl" --output text)
+QUEUE_URL=$(aws sqs get-queue-url --queue-name my-demo-queue-20261207 --region us-east-1 --query "QueueUrl" --output text)
 
 # Now delete the queue using that variable
 aws sqs delete-queue --queue-url "$QUEUE_URL"import boto3

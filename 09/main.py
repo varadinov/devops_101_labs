@@ -1,5 +1,5 @@
 import streamlit as st
-from datetime import datetime
+from datetime import date
 
 # In-memory storage for tasks
 if "tasks" not in st.session_state:
@@ -8,13 +8,15 @@ if "tasks" not in st.session_state:
 # Task status options
 status_options = ["New", "In Progress", "Completed"]
 
+
 # Function to add a new task
-def add_task(name: str, description: str, due_date: datetime):
+def add_task(name: str, description: str, due_date: date) -> None:
     task = {
         "name": name,
         "description": description,
         "due_date": due_date,
-        "status": "New",    }
+        "status": "New",
+    }
     st.session_state.tasks.append(task)
 
 
@@ -31,8 +33,8 @@ st.title("To-Do App")
 with st.form("Add Task"):
     name = st.text_input("Task Name")
     description = st.text_area("Description")
-    due_date = st.date_input("Due Date", min_value=datetime.today().date())
-    if st.form_submit_button("Add Task"):
+    due_date = st.date_input("Due Date", min_value=date.today())
+    if st.form_submit_button("Add Task") and isinstance(due_date, date):
         add_task(name, description, due_date)
         st.success(f"Added task: {name}")
 

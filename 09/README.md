@@ -1,4 +1,27 @@
 # GitHub Actions Demo
+
+## Setup
+
+This lab uses [uv](https://docs.astral.sh/uv/) to manage the Python environment and dependencies.
+
+Install uv if it is not already installed:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Create the virtual environment and install dependencies:
+
+```bash
+uv sync
+```
+
+Run the app:
+
+```bash
+uv run streamlit run main.py
+```
+
 ## Review the workflow 
 ```bash
 cat .github/workflows/integrate.yml

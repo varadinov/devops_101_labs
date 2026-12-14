@@ -1,0 +1,25 @@
+[project]
+name = "09-todo-app"
+version = "0.1.0"
+description = "Streamlit to-do app for the GitHub Actions CI/CD demo"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit==1.41.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "ty",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]

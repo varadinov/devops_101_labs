@@ -11,7 +11,7 @@ First, create an S3 bucket using the AWS CLI:
 ```bash
 export AWS_PROFILE=demo
 aws s3api create-bucket \
-  --bucket my-demo-bucket-22122025 \
+  --bucket my-demo-bucket-20261207 \
   --region us-east-1
 ```
 
@@ -29,7 +29,7 @@ Create the secrets file for the Streamlit app:
 
 ```bash
 mkdir -p .streamlit
-echo 'bucket_name = "my-demo-bucket-22122025"' > .streamlit/secrets.toml
+echo 'bucket_name = "my-demo-bucket-20261207"' > .streamlit/secrets.toml
 ```
 
 ### 3. Run the Application

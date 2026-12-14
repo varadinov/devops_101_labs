@@ -11,7 +11,7 @@ First, create a DynamoDB table using the AWS CLI:
 ```bash
 export AWS_PROFILE=demo
 aws dynamodb create-table \
-  --table-name my-demo-tasks-22122025 \
+  --table-name my-demo-tasks-20261207 \
   --attribute-definitions AttributeName=task_id,AttributeType=S \
   --key-schema AttributeName=task_id,KeyType=HASH \
   --billing-mode PAY_PER_REQUEST \
@@ -34,7 +34,7 @@ Create or update the secrets file for the Streamlit app:
 
 ```bash
 mkdir -p .streamlit
-echo 'table_name = "my-demo-tasks-22122025"' > .streamlit/secrets.toml
+echo 'table_name = "my-demo-tasks-20261207"' > .streamlit/secrets.toml
 ```
 
 If you already have a `secrets.toml` file from previous demos, you can add the `table_name` line to it.
@@ -92,7 +92,7 @@ To delete the table when done:
 
 ```bash
 aws dynamodb delete-table \
-  --table-name my-demo-tasks-22122025 \
+  --table-name my-demo-tasks-20261207 \
   --region us-east-1
 ```
 
